@@ -1,4 +1,5 @@
 """Telegram-бот очереди мытья посуды."""
+import asyncio
 import json
 import logging
 import os
@@ -217,6 +218,12 @@ async def evening_job(ctx: ContextTypes.DEFAULT_TYPE):
 
 
 def main():
+    # Python 3.14+: цикл событий больше не создаётся автоматически
+    try:
+        asyncio.get_event_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
+
     token = os.environ.get("BOT_TOKEN")
     token_file = Path(__file__).with_name("token.txt")
     if not token and token_file.exists():
